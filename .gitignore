@@ -219,3 +219,5 @@ __marimo__/
 # Diary entries
 diary_app/data/
 .DS_Store
+Pipfile.lock
+expense_app/config/app_config.yaml
