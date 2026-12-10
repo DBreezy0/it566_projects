@@ -5,6 +5,7 @@ from infrastructure_layer.expense import Expense
 from persistence_layer.expense_storage import save_expenses, open_expenses
 from service_layer.expense_filter import filter_by_category, filter_by_date_range
 from persistence_layer.expense_export import export_to_csv
+from persistence_layer.mysql_storage import MySQLStorage
 
 
 def display_menu():
@@ -12,8 +13,8 @@ def display_menu():
     print('\n\t\tExpense Tracker\n')
     print('\t1. Add an expense')
     print('\t2. Print all expenses')
-    print('\t3. Save expenses to a file')
-    print('\t4. Open expenses from a file')
+    print('\t3. Save expenses')
+    print('\t4. Open expenses')
     print('\t5. Filter expenses')
     print('\t6. Export expenses to a CSV file')
     print('\t7. Exit')
@@ -47,23 +48,32 @@ def print_expenses(expenses):
         print(f'\t{expense}')
 
 
-def save_to_file(expenses):
-    """Ask for a file name and save the expenses."""
-    file_name = input('\n\tFile name (example: expenses.json): ')
-    save_expenses(expenses, file_name)
-    print(f'\tSaved {len(expenses)} expense(s) to {file_name}.')
+def save_to(expenses, config):
+    """Save the expenses to a file, the database, or both."""
+    where = input('\n\tSave to file, database or both? (f/d/b): ')
+    if where not in ['f', 'd', 'b']:
+        print('\n\tChoose f, d or b.')
+        return
+    if where in ['f', 'b']:
+        save_expenses(expenses, input('\tFile name: '))
+    if where in ['d', 'b']:
+        MySQLStorage(config).save_expenses(expenses)
+    print(f'\tSaved {len(expenses)} expense(s).')
 
 
-def open_from_file(expenses):
-    """Ask for a file name and load the expenses from it."""
-    file_name = input('\n\tFile name: ')
+def open_from(expenses, config):
+    """Open the expenses from a file or the database."""
+    where = input('\n\tOpen from file or database? (f/d): ')
     try:
-        opened_expenses = open_expenses(file_name)
+        if where == 'f':
+            opened = open_expenses(input('\tFile name: '))
+        else:
+            opened = MySQLStorage(config).open_expenses()
         expenses.clear()
-        expenses.extend(opened_expenses)
-        print(f'\tOpened {len(expenses)} expense(s) from {file_name}.')
+        expenses.extend(opened)
+        print(f'\tOpened {len(expenses)} expense(s).')
     except Exception as e:
-        print(f'\n\tProblem opening the file: {e}')
+        print(f'\n\tProblem opening: {e}')
 
 
 def filter_expenses(expenses):
@@ -91,14 +101,14 @@ def export_to_file(expenses):
     print(f'\tExported {len(expenses)} expense(s) to {file_name}.')
 
 
-def process_menu_choice(expenses):
+def process_menu_choice(expenses, config):
     """Reads the choice and runs the command."""
     menu_choice = input('\n\tEnter Command Number: ')
     match menu_choice:
         case '1': add_expense(expenses)
         case '2': print_expenses(expenses)
-        case '3': save_to_file(expenses)
-        case '4': open_from_file(expenses)
+        case '3': save_to(expenses, config)
+        case '4': open_from(expenses, config)
         case '5': filter_expenses(expenses)
         case '6': export_to_file(expenses)
         case '7': sys.exit()
@@ -110,6 +120,6 @@ def run_menu(config):
     expenses = []
     while True:
         display_menu()
-        process_menu_choice(expenses)
+        process_menu_choice(expenses, config)
 
 
