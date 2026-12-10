@@ -1,7 +1,7 @@
 """Serves as the point of entry to the Expense Tracker."""
 import sys
 from datetime import date
-from expense import Expense
+from infrastructure_layer.expense import Expense
 from expense_storage import save_expenses, open_expenses
 from expense_filter import filter_by_category, filter_by_date_range
 from expense_export import export_to_csv

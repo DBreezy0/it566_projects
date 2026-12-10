@@ -1,7 +1,7 @@
 """Saves and opens expenses."""
 import json
 from datetime import date
-from expense import Expense
+from infrastructure_layer.expense import Expense
 
 
 def expense_to_dict(expense):
