@@ -1,0 +1,4 @@
+database: expense_tracker
+user: expense_tracker_user
+host: localhost
+port: 8889
