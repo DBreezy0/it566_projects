@@ -5,7 +5,13 @@ This program keeps track of what you spend. You can type in an expense, see your
 
 ## How To Run
 
-Open a terminal in the "expense_app" folder. Then type "python3 src/main.py" and press Return.
+Open a terminal in the "expense_app" folder. Then do these steps:
+
+1. Start MAMP.
+2. Type "./build.sh --install" and press Return.
+3. Copy "config/app_config_sample.yaml" to "config/app_config.yaml".
+4. Type "./build.sh --initdb" and press Return.
+5. Type "./build.sh --runmain" and press Return.
 
 
 ## What It Does
@@ -14,9 +20,9 @@ Open a terminal in the "expense_app" folder. Then type "python3 src/main.py" and
 
 **Print all expenses.** Shows all of your expenses on the screen.
 
-**Save expenses to a file.** Saves all of your expenses in a JSON file.
+**Save expenses.** Saves all of your expenses in a JSON file, the database or both.
 
-**Open expenses from a file.** Opens a saved JSON file and loads your expenses.
+**Open expenses.** Opens expenses from a JSON file or the database
 
 **Filter expenses.** Shows only the expenses in one category between two dates or both.
 
